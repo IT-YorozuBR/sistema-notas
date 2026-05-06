@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 
+export const dynamic = 'force-dynamic'
+
 export async function GET() {
   const limits = await prisma.monthlyHourLimit.findMany({
     orderBy: [{ year: 'desc' }, { month: 'desc' }],
