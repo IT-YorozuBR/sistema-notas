@@ -2,10 +2,12 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 
 export const dynamic = 'force-dynamic'
+export const runtime = 'nodejs'
 
-type Ctx = { params: Promise<{ id: string }> }
-
-export async function PUT(req: NextRequest, { params }: Ctx) {
+export async function PUT(
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   const { id } = await params
   const body = await req.json()
   const { name, active } = body
@@ -22,7 +24,10 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
   return NextResponse.json(category)
 }
 
-export async function DELETE(_req: NextRequest, { params }: Ctx) {
+export async function DELETE(
+  _req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   const { id } = await params
 
   const hasTickets = await prisma.mootTicket.count({ where: { categoryId: id } })
