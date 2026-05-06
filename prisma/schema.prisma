@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model MootTicket {
+  id                String         @id @default(cuid())
+  mootTicketNumber  String         @unique
+  referenceMonth    String
+  openedAt          DateTime
+  closedAt          DateTime?
+  billingDate       DateTime?
+  internalRequester String
+  sectorId          String
+  mootTechnicianId  String?
+  categoryId        String?
+  priority          Priority       @default(MEDIA)
+  summary           String
+  estimatedHours    Float          @default(0)
+  usedHours         Float          @default(0)
+  status            TicketStatus   @default(ABERTO)
+  internalNotes     String?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  sector         Sector          @relation(fields: [sectorId], references: [id])
+  mootTechnician MootTechnician? @relation(fields: [mootTechnicianId], references: [id])
+  category       Category?       @relation(fields: [categoryId], references: [id])
+
+  @@map("moot_tickets")
+}
+
+model Sector {
+  id        String       @id @default(cuid())
+  name      String       @unique
+  active    Boolean      @default(true)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  tickets   MootTicket[]
+
+  @@map("sectors")
+}
+
+model MootTechnician {
+  id        String       @id @default(cuid())
+  name      String
+  email     String?
+  phone     String?
+  specialty String?
+  active    Boolean      @default(true)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  tickets   MootTicket[]
+
+  @@map("moot_technicians")
+}
+
+model Category {
+  id        String       @id @default(cuid())
+  name      String       @unique
+  active    Boolean      @default(true)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  tickets   MootTicket[]
+
+  @@map("categories")
+}
+
+model MonthlyHourLimit {
+  id        String   @id @default(cuid())
+  month     Int
+  year      Int
+  hourLimit Float    @default(20)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([month, year])
+  @@map("monthly_hour_limits")
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  entityType  String
+  entityId    String
+  action      String
+  description String
+  createdAt   DateTime @default(now())
+
+  @@map("audit_logs")
+}
+
+enum Priority {
+  BAIXA
+  MEDIA
+  ALTA
+  CRITICA
+}
+
+enum TicketStatus {
+  ABERTO
+  EM_ANDAMENTO
+  AGUARDANDO_MOOT
+  AGUARDANDO_INTERNO
+  CONCLUIDO
+  CANCELADO
+}

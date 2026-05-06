@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(cmd /c \"dir /a \"\"C:\\\\Users\\\\lucas.g\\\\projetos\\\\github\\\\sistema-notas\"\"\")",
+      "PowerShell(cmd /c \"dir /a /s \"\"C:\\\\Users\\\\lucas.g\\\\projetos\\\\github\\\\sistema-notas\\\\app\"\"\")",
+      "PowerShell(cmd /c \"dir \"\"C:\\\\Users\\\\lucas.g\\\\projetos\\\\github\\\\sistema-notas\\\\node_modules\\\\next\\\\dist\\\\docs\"\" /a 2>&1\")",
+      "PowerShell(cmd /c \"dir \"\"C:\\\\Users\\\\lucas.g\\\\projetos\\\\github\\\\sistema-notas\\\\node_modules\\\\next\\\\dist\\\\docs\\\\01-app\"\" /a\")",
+      "PowerShell(cmd /c \"dir \"\"C:\\\\Users\\\\lucas.g\\\\projetos\\\\github\\\\sistema-notas\\\\node_modules\\\\next\\\\dist\\\\docs\\\\01-app\\\\01-getting-started\"\" /a\")",
+      "PowerShell(Get-Content *)",
+      "PowerShell(cd \"C:\\\\Users\\\\lucas.g\\\\projetos\\\\github\\\\sistema-notas\"; Start-Sleep -Seconds 3; try { $r = Invoke-WebRequest -Uri \"http://localhost:3000/api/dashboard\" -UseBasicParsing -TimeoutSec 15; $r.Content | ConvertFrom-Json | Select-Object -ExpandProperty stats } catch { \"Server may not be running: $\\($_.Exception.Message\\)\" })",
+      "PowerShell($chamados = Invoke-WebRequest -Uri \"http://localhost:3000/api/chamados\" -UseBasicParsing -TimeoutSec 10 | Select-Object -ExpandProperty Content | ConvertFrom-Json; \"Total de chamados: $\\($chamados.Count\\)\"; $chamados[0] | Select-Object mootTicketNumber, status, priority, usedHours, hourDiff, additionalCost)",
+      "PowerShell($setores = Invoke-WebRequest -Uri \"http://localhost:3000/api/setores\" -UseBasicParsing -TimeoutSec 10 | Select-Object -ExpandProperty Content | ConvertFrom-Json; \"Setores: $\\($setores.Count\\)\"; $setores | Select-Object name, active)",
+      "PowerShell($rel = Invoke-WebRequest -Uri \"http://localhost:3000/api/relatorios?type=monthly\" -UseBasicParsing -TimeoutSec 10 | Select-Object -ExpandProperty Content | ConvertFrom-Json; \"Meses no relatorio: $\\($rel.Count\\)\"; $rel | Select-Object month, tickets, hours, limit)"
+    ]
+  }
+}
