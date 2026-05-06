@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 
-export async function GET(_req: NextRequest, ctx: RouteContext<'/api/chamados/[id]'>) {
-  const { id } = await ctx.params
+type Ctx = { params: Promise<{ id: string }> }
+
+export async function GET(_req: NextRequest, { params }: Ctx) {
+  const { id } = await params
   const ticket = await prisma.mootTicket.findUnique({
     where: { id },
     include: { sector: true, mootTechnician: true, category: true },
@@ -11,8 +13,8 @@ export async function GET(_req: NextRequest, ctx: RouteContext<'/api/chamados/[i
   return NextResponse.json(ticket)
 }
 
-export async function PUT(req: NextRequest, ctx: RouteContext<'/api/chamados/[id]'>) {
-  const { id } = await ctx.params
+export async function PUT(req: NextRequest, { params }: Ctx) {
+  const { id } = await params
   const body = await req.json()
 
   const referenceMonth =
@@ -64,8 +66,8 @@ export async function PUT(req: NextRequest, ctx: RouteContext<'/api/chamados/[id
   }
 }
 
-export async function DELETE(_req: NextRequest, ctx: RouteContext<'/api/chamados/[id]'>) {
-  const { id } = await ctx.params
+export async function DELETE(_req: NextRequest, { params }: Ctx) {
+  const { id } = await params
   const ticket = await prisma.mootTicket.delete({ where: { id } })
   await prisma.auditLog.create({
     data: {

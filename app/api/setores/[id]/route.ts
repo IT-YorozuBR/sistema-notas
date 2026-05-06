@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 
-export async function PUT(req: NextRequest, ctx: RouteContext<'/api/setores/[id]'>) {
-  const { id } = await ctx.params
+type Ctx = { params: Promise<{ id: string }> }
+
+export async function PUT(req: NextRequest, { params }: Ctx) {
+  const { id } = await params
   const body = await req.json()
   const { name, active } = body
 
@@ -18,8 +20,8 @@ export async function PUT(req: NextRequest, ctx: RouteContext<'/api/setores/[id]
   return NextResponse.json(sector)
 }
 
-export async function DELETE(_req: NextRequest, ctx: RouteContext<'/api/setores/[id]'>) {
-  const { id } = await ctx.params
+export async function DELETE(_req: NextRequest, { params }: Ctx) {
+  const { id } = await params
 
   const hasTickets = await prisma.mootTicket.count({ where: { sectorId: id } })
   if (hasTickets > 0) {
