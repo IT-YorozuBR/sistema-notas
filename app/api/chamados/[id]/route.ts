@@ -43,8 +43,8 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
         ...(body.categoryId !== undefined && { categoryId: body.categoryId || null }),
         ...(body.priority !== undefined && { priority: body.priority }),
         ...(body.summary !== undefined && { summary: body.summary }),
-        ...(body.estimatedHours !== undefined && { estimatedHours: parseFloat(body.estimatedHours) }),
-        ...(body.usedHours !== undefined && { usedHours: parseFloat(body.usedHours) }),
+        ...(body.estimatedHours !== undefined && { estimatedHours: body.estimatedHours !== '' ? parseFloat(body.estimatedHours) : 0 }),
+        ...(body.usedHours !== undefined && { usedHours: body.usedHours !== '' ? parseFloat(body.usedHours) : 0 }),
         ...(body.status !== undefined && { status: body.status }),
         ...(body.internalNotes !== undefined && { internalNotes: body.internalNotes || null }),
       },
@@ -65,7 +65,8 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
     if (e.code === 'P2002') {
       return NextResponse.json({ error: 'Número de chamado já cadastrado' }, { status: 409 })
     }
-    throw e
+    console.error('PUT /api/chamados/[id] error:', e)
+    return NextResponse.json({ error: e?.message ?? 'Erro interno' }, { status: 500 })
   }
 }
 
