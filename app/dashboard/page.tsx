@@ -35,7 +35,7 @@ interface DashboardData {
     usagePercent: number
   }
   charts: {
-    monthlyTrend: { month: string; tickets: number; hours: number; limit: number }[]
+    monthlyTrend: { month: string; tickets: number; hours: number; estimated: number; limit: number }[]
     bySector: { name: string; value: number }[]
     byCategory: { name: string; value: number }[]
     byTechnician: { name: string; value: number }[]
@@ -190,6 +190,7 @@ export default function DashboardPage() {
                 <Tooltip />
                 <Legend />
                 <Line type="monotone" dataKey="hours" stroke="#3b82f6" name="Horas usadas" strokeWidth={2} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="estimated" stroke="#10b981" name="Horas estimadas" strokeWidth={2} strokeDasharray="4 3" dot={{ r: 3 }} />
                 <Line type="monotone" dataKey="limit" stroke="#ef4444" name="Limite" strokeWidth={2} strokeDasharray="5 5" dot={false} />
               </LineChart>
             </ResponsiveContainer>

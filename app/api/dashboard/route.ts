@@ -46,10 +46,11 @@ export async function GET() {
       last6.map(async (m) => {
         const tickets = await prisma.mootTicket.findMany({ where: { referenceMonth: m.key } })
         const usedH = tickets.reduce((s, t) => s + t.usedHours, 0)
+        const estimatedH = tickets.reduce((s, t) => s + t.estimatedHours, 0)
         const lim = await prisma.monthlyHourLimit.findUnique({
           where: { month_year: { month: m.month, year: m.year } },
         })
-        return { month: m.label, tickets: tickets.length, hours: usedH, limit: lim?.hourLimit ?? 20 }
+        return { month: m.label, tickets: tickets.length, hours: usedH, estimated: estimatedH, limit: lim?.hourLimit ?? 20 }
       })
     )
 
